@@ -2,6 +2,7 @@ namespace kanban;
 
 public class TaskCard : Panel
 {
+    private Label priorityLabel = null!;
     private Label titleLabel = null!;
     private Label descriptionLabel = null!;
     private Button editButton = null!;
@@ -35,6 +36,16 @@ public class TaskCard : Panel
             Font = new Font("Segoe UI", 10, FontStyle.Bold)
         };
         titleLabel.MouseDown += TaskCard_MouseDown;
+
+        priorityLabel = new Label
+        {
+            AutoSize = false,
+            Dock = DockStyle.Top,
+            Height = 20,
+            Font = new Font("Segoe UI", 8, FontStyle.Regular),
+            TextAlign = ContentAlignment.MiddleLeft
+        };
+        priorityLabel.MouseDown += TaskCard_MouseDown;
 
         descriptionLabel = new Label
         {
@@ -79,8 +90,9 @@ public class TaskCard : Panel
         this.Controls.Add(buttonPanel);
         this.Controls.Add(descriptionLabel);
         this.Controls.Add(titleLabel);
+        this.Controls.Add(priorityLabel);
 
-        this.Height = 145;
+        this.Height = 165;
 
         this.MouseDown += TaskCard_MouseDown;
     }
@@ -97,5 +109,27 @@ public class TaskCard : Panel
     {
         titleLabel.Text = Task.Title;
         descriptionLabel.Text = Task.Description;
+
+        string priorityText = "優先度: ";
+        Color priorityColor = Color.Black;
+
+        switch (Task.Priority)
+        {
+            case TaskPriority.Low:
+                priorityText += "低";
+                priorityColor = Color.Gray;
+                break;
+            case TaskPriority.Medium:
+                priorityText += "中";
+                priorityColor = Color.Black;
+                break;
+            case TaskPriority.High:
+                priorityText += "高";
+                priorityColor = Color.Red;
+                break;
+        }
+
+        priorityLabel.Text = priorityText;
+        priorityLabel.ForeColor = priorityColor;
     }
 }

@@ -6,28 +6,34 @@ public class TaskDialog : Form
     private TextBox titleTextBox = null!;
     private Label descriptionLabel = null!;
     private TextBox descriptionTextBox = null!;
+    private Label priorityLabel = null!;
+    private ComboBox priorityComboBox = null!;
     private Button okButton = null!;
     private Button cancelButton = null!;
 
     public string TaskTitle { get; private set; } = string.Empty;
     public string TaskDescription { get; private set; } = string.Empty;
+    public TaskPriority TaskPriority { get; private set; } = TaskPriority.Medium;
 
-    public TaskDialog(string title = "", string description = "")
+    public TaskDialog(string title = "", string description = "", TaskPriority priority = TaskPriority.Medium)
     {
         TaskTitle = title;
         TaskDescription = description;
+        TaskPriority = priority;
         InitializeComponent();
         if (titleTextBox != null)
             titleTextBox.Text = title;
         if (descriptionTextBox != null)
             descriptionTextBox.Text = description;
+        if (priorityComboBox != null)
+            priorityComboBox.SelectedIndex = (int)priority;
     }
 
     private void InitializeComponent()
     {
         this.Text = string.IsNullOrEmpty(TaskTitle) ? "新しいタスク" : "タスクを編集";
         this.Width = 450;
-        this.Height = 300;
+        this.Height = 350;
         this.FormBorderStyle = FormBorderStyle.FixedDialog;
         this.StartPosition = FormStartPosition.CenterParent;
         this.MaximizeBox = false;
@@ -65,11 +71,30 @@ public class TaskDialog : Form
             ScrollBars = ScrollBars.Vertical
         };
 
+        priorityLabel = new Label
+        {
+            Text = "優先度:",
+            Location = new Point(20, 200),
+            Width = 100,
+            Height = 20
+        };
+
+        priorityComboBox = new ComboBox
+        {
+            Location = new Point(20, 225),
+            Width = 150,
+            Height = 25,
+            DropDownStyle = ComboBoxStyle.DropDownList
+        };
+        priorityComboBox.Items.Add("低");
+        priorityComboBox.Items.Add("中");
+        priorityComboBox.Items.Add("高");
+
         okButton = new Button
         {
             Text = "OK",
             DialogResult = DialogResult.OK,
-            Location = new Point(230, 210),
+            Location = new Point(230, 260),
             Width = 80,
             Height = 30
         };
@@ -79,7 +104,7 @@ public class TaskDialog : Form
         {
             Text = "キャンセル",
             DialogResult = DialogResult.Cancel,
-            Location = new Point(320, 210),
+            Location = new Point(320, 260),
             Width = 90,
             Height = 30
         };
@@ -88,6 +113,8 @@ public class TaskDialog : Form
         this.Controls.Add(titleTextBox);
         this.Controls.Add(descriptionLabel);
         this.Controls.Add(descriptionTextBox);
+        this.Controls.Add(priorityLabel);
+        this.Controls.Add(priorityComboBox);
         this.Controls.Add(okButton);
         this.Controls.Add(cancelButton);
 
@@ -99,6 +126,7 @@ public class TaskDialog : Form
     {
         TaskTitle = titleTextBox.Text.Trim();
         TaskDescription = descriptionTextBox.Text.Trim();
+        TaskPriority = (TaskPriority)priorityComboBox.SelectedIndex;
 
         if (string.IsNullOrWhiteSpace(TaskTitle))
         {
