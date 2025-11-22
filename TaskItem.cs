@@ -7,6 +7,13 @@ public enum TaskStatus
     Done
 }
 
+public class TaskMoveHistory
+{
+    public TaskStatus FromStatus { get; set; }
+    public TaskStatus ToStatus { get; set; }
+    public DateTime MovedDate { get; set; }
+}
+
 public class TaskItem
 {
     public string Id { get; set; }
@@ -14,6 +21,7 @@ public class TaskItem
     public string Description { get; set; }
     public TaskStatus Status { get; set; }
     public DateTime CreatedDate { get; set; }
+    public List<TaskMoveHistory> MoveHistory { get; set; }
 
     public TaskItem()
     {
@@ -22,6 +30,7 @@ public class TaskItem
         Description = string.Empty;
         Status = TaskStatus.Todo;
         CreatedDate = DateTime.Now;
+        MoveHistory = new List<TaskMoveHistory>();
     }
 
     public TaskItem(string title, string description)
@@ -31,5 +40,6 @@ public class TaskItem
         Description = description;
         Status = TaskStatus.Todo;
         CreatedDate = DateTime.Now;
+        MoveHistory = new List<TaskMoveHistory>();
     }
 }

@@ -82,6 +82,15 @@ public class KanbanColumn : Panel
     {
         if (e.Data?.GetData(typeof(TaskCard)) is TaskCard taskCard)
         {
+            if (taskCard.Task.Status != this.Status)
+            {
+                taskCard.Task.MoveHistory.Add(new TaskMoveHistory
+                {
+                    FromStatus = taskCard.Task.Status,
+                    ToStatus = this.Status,
+                    MovedDate = DateTime.Now
+                });
+            }
             taskCard.Task.Status = this.Status;
             TaskMoved?.Invoke(this, taskCard);
         }
