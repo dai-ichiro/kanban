@@ -2,9 +2,10 @@ namespace kanban;
 
 public enum TaskStatus
 {
-    Todo,
-    InProgress,
-    Done
+    Deleted = -1,
+    Todo = 0,
+    InProgress = 1,
+    Done = 2
 }
 
 public class TaskMoveHistory

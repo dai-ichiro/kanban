@@ -137,7 +137,15 @@ public partial class Form1 : Form
 
         if (result == DialogResult.Yes)
         {
-            tasks.Remove(task);
+            var oldStatus = task.Status;
+            task.Status = TaskStatus.Deleted;
+            task.MoveHistory.Add(new TaskMoveHistory
+            {
+                FromStatus = oldStatus,
+                ToStatus = TaskStatus.Deleted,
+                MovedDate = DateTime.Now
+            });
+
             SaveTasks();
             RefreshBoard();
         }
