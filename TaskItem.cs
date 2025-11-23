@@ -26,7 +26,6 @@ public class TaskItem
 {
     public string Id { get; set; }
     public string Title { get; set; }
-    public string Description { get; set; }
     public TaskStatus Status { get; set; }
     public TaskPriority Priority { get; set; } = TaskPriority.Medium;
     public DateTime CreatedDate { get; set; }
@@ -36,18 +35,16 @@ public class TaskItem
     {
         Id = Guid.NewGuid().ToString();
         Title = string.Empty;
-        Description = string.Empty;
         Status = TaskStatus.Todo;
         Priority = TaskPriority.Medium;
         CreatedDate = DateTime.Now;
         MoveHistory = new List<TaskMoveHistory>();
     }
 
-    public TaskItem(string title, string description)
+    public TaskItem(string title)
     {
         Id = Guid.NewGuid().ToString();
         Title = title;
-        Description = description;
         Status = TaskStatus.Todo;
         Priority = TaskPriority.Medium;
         CreatedDate = DateTime.Now;

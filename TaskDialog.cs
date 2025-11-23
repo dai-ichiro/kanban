@@ -4,27 +4,21 @@ public class TaskDialog : Form
 {
     private Label titleLabel = null!;
     private TextBox titleTextBox = null!;
-    private Label descriptionLabel = null!;
-    private TextBox descriptionTextBox = null!;
     private Label priorityLabel = null!;
     private ComboBox priorityComboBox = null!;
     private Button okButton = null!;
     private Button cancelButton = null!;
 
     public string TaskTitle { get; private set; } = string.Empty;
-    public string TaskDescription { get; private set; } = string.Empty;
     public TaskPriority TaskPriority { get; private set; } = TaskPriority.Medium;
 
-    public TaskDialog(string title = "", string description = "", TaskPriority priority = TaskPriority.Medium)
+    public TaskDialog(string title = "", TaskPriority priority = TaskPriority.Medium)
     {
         TaskTitle = title;
-        TaskDescription = description;
         TaskPriority = priority;
         InitializeComponent();
         if (titleTextBox != null)
             titleTextBox.Text = title;
-        if (descriptionTextBox != null)
-            descriptionTextBox.Text = description;
         if (priorityComboBox != null)
             priorityComboBox.SelectedIndex = (int)priority;
     }
@@ -51,22 +45,7 @@ public class TaskDialog : Form
         {
             Location = new Point(20, 45),
             Width = 390,
-            Height = 25
-        };
-
-        descriptionLabel = new Label
-        {
-            Text = "説明:",
-            Location = new Point(20, 80),
-            Width = 100,
-            Height = 20
-        };
-
-        descriptionTextBox = new TextBox
-        {
-            Location = new Point(20, 105),
-            Width = 390,
-            Height = 80,
+            Height = 140,
             Multiline = true,
             ScrollBars = ScrollBars.Vertical
         };
@@ -111,8 +90,6 @@ public class TaskDialog : Form
 
         this.Controls.Add(titleLabel);
         this.Controls.Add(titleTextBox);
-        this.Controls.Add(descriptionLabel);
-        this.Controls.Add(descriptionTextBox);
         this.Controls.Add(priorityLabel);
         this.Controls.Add(priorityComboBox);
         this.Controls.Add(okButton);
@@ -125,7 +102,6 @@ public class TaskDialog : Form
     private void OkButton_Click(object? sender, EventArgs e)
     {
         TaskTitle = titleTextBox.Text.Trim();
-        TaskDescription = descriptionTextBox.Text.Trim();
         TaskPriority = (TaskPriority)priorityComboBox.SelectedIndex;
 
         if (string.IsNullOrWhiteSpace(TaskTitle))
