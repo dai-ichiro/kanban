@@ -47,7 +47,8 @@ public class TaskDialog : Form
             Width = 390,
             Height = 140,
             Multiline = true,
-            ScrollBars = ScrollBars.Vertical
+            ScrollBars = ScrollBars.Vertical,
+            AcceptsReturn = true
         };
 
         priorityLabel = new Label
