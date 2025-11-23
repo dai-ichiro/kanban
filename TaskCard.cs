@@ -4,7 +4,6 @@ public class TaskCard : Panel
 {
     private Label priorityLabel = null!;
     private Label titleLabel = null!;
-    private Label descriptionLabel = null!;
     private Button editButton = null!;
     private Button deleteButton = null!;
 
@@ -32,7 +31,7 @@ public class TaskCard : Panel
         {
             AutoSize = false,
             Dock = DockStyle.Top,
-            Height = 30,
+            Height = 90,
             Font = new Font("Segoe UI", 10, FontStyle.Bold)
         };
         titleLabel.MouseDown += TaskCard_MouseDown;
@@ -46,15 +45,6 @@ public class TaskCard : Panel
             TextAlign = ContentAlignment.MiddleLeft
         };
         priorityLabel.MouseDown += TaskCard_MouseDown;
-
-        descriptionLabel = new Label
-        {
-            AutoSize = false,
-            Dock = DockStyle.Top,
-            Height = 60,
-            Font = new Font("Segoe UI", 9)
-        };
-        descriptionLabel.MouseDown += TaskCard_MouseDown;
 
         var buttonPanel = new Panel
         {
@@ -88,7 +78,6 @@ public class TaskCard : Panel
         buttonPanel.Controls.Add(deleteButton);
 
         this.Controls.Add(buttonPanel);
-        this.Controls.Add(descriptionLabel);
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
 
@@ -108,7 +97,6 @@ public class TaskCard : Panel
     public void UpdateDisplay()
     {
         titleLabel.Text = Task.Title;
-        descriptionLabel.Text = Task.Description;
 
         string priorityText = "優先度: ";
         Color priorityColor = Color.Black;
