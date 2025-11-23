@@ -1,198 +1,209 @@
-namespace kanban;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
 
-public partial class Form1 : Form
+namespace kanban
 {
-    private List<TaskItem> tasks = null!;
-    private KanbanColumn todoColumn = null!;
-    private KanbanColumn inProgressColumn = null!;
-    private KanbanColumn doneColumn = null!;
-    private Button addTaskButton = null!;
-    private TableLayoutPanel mainLayout = null!;
-    private string dataFilePath = null!;
-
-    public Form1()
+    public partial class Form1 : Form
     {
-        InitializeComponent();
-        tasks = new List<TaskItem>();
-        var exeDirectory = AppDomain.CurrentDomain.BaseDirectory;
-        dataFilePath = Path.Combine(exeDirectory, "tasks.json");
-        InitializeKanbanBoard();
-        LoadTasks();
-        RefreshBoard();
-    }
+        private List<TaskItem> tasks;
+        private KanbanColumn todoColumn;
+        private KanbanColumn inProgressColumn;
+        private KanbanColumn doneColumn;
+        private Button addTaskButton;
+        private TableLayoutPanel mainLayout;
+        private string dataFilePath;
 
-    private void InitializeKanbanBoard()
-    {
-        this.Text = "カンバン タスク管理";
-        this.Size = new Size(900, 900);
-
-        addTaskButton = new Button
+        public Form1()
         {
-            Text = "新しいタスクを追加",
-            Dock = DockStyle.Top,
-            Height = 50,
-            Font = new Font("Segoe UI", 11, FontStyle.Bold),
-            BackColor = Color.FromArgb(76, 175, 80),
-            ForeColor = Color.White,
-            FlatStyle = FlatStyle.Flat,
-            Cursor = Cursors.Hand
-        };
-        addTaskButton.Click += AddTaskButton_Click;
-
-        mainLayout = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            ColumnCount = 3,
-            RowCount = 1,
-            Padding = new Padding(0),
-            Margin = new Padding(0)
-        };
-
-        mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
-        mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
-        mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
-        mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-        todoColumn = new KanbanColumn(TaskStatus.Todo, "TODO", Color.FromArgb(158, 158, 158));
-        inProgressColumn = new KanbanColumn(TaskStatus.InProgress, "進行中", Color.FromArgb(33, 150, 243));
-        doneColumn = new KanbanColumn(TaskStatus.Done, "完了", Color.FromArgb(76, 175, 80));
-
-        todoColumn.TaskMoved += Column_TaskMoved;
-        inProgressColumn.TaskMoved += Column_TaskMoved;
-        doneColumn.TaskMoved += Column_TaskMoved;
-
-        mainLayout.Controls.Add(todoColumn, 0, 0);
-        mainLayout.Controls.Add(inProgressColumn, 1, 0);
-        mainLayout.Controls.Add(doneColumn, 2, 0);
-
-        this.Controls.Add(mainLayout);
-        this.Controls.Add(addTaskButton);
-    }
-
-    private void AddTaskButton_Click(object? sender, EventArgs e)
-    {
-        using var dialog = new TaskDialog();
-        if (dialog.ShowDialog() == DialogResult.OK)
-        {
-            var task = new TaskItem(dialog.TaskTitle);
-            task.Priority = dialog.TaskPriority;
-            tasks.Add(task);
-            SaveTasks();
+            InitializeComponent();
+            tasks = new List<TaskItem>();
+            var exeDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            dataFilePath = Path.Combine(exeDirectory, "tasks.json");
+            InitializeKanbanBoard();
+            LoadTasks();
             RefreshBoard();
         }
-    }
 
-    private void Column_TaskMoved(object? sender, TaskCard taskCard)
-    {
-        SaveTasks();
-        RefreshBoard();
-    }
-
-    private void RefreshBoard()
-    {
-        todoColumn.ClearTasks();
-        inProgressColumn.ClearTasks();
-        doneColumn.ClearTasks();
-
-        foreach (var task in tasks)
+        private void InitializeKanbanBoard()
         {
-            var taskCard = new TaskCard(task);
-            taskCard.EditClicked += (s, e) => EditTask(task);
-            taskCard.DeleteClicked += (s, e) => DeleteTask(task);
+            this.Text = "カンバン タスク管理";
+            this.Size = new Size(900, 900);
 
-            switch (task.Status)
+            addTaskButton = new Button
             {
-                case TaskStatus.Todo:
-                    todoColumn.AddTask(taskCard);
-                    break;
-                case TaskStatus.InProgress:
-                    inProgressColumn.AddTask(taskCard);
-                    break;
-                case TaskStatus.Done:
-                    doneColumn.AddTask(taskCard);
-                    break;
-            }
-        }
-    }
+                Text = "新しいタスクを追加",
+                Dock = DockStyle.Top,
+                Height = 50,
+                Font = new Font("Segoe UI", 11, FontStyle.Bold),
+                BackColor = Color.FromArgb(76, 175, 80),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand
+            };
+            addTaskButton.Click += AddTaskButton_Click;
 
-    private void EditTask(TaskItem task)
-    {
-        using var dialog = new TaskDialog(task.Title, task.Priority);
-        if (dialog.ShowDialog() == DialogResult.OK)
-        {
-            task.Title = dialog.TaskTitle;
-            task.Priority = dialog.TaskPriority;
-            SaveTasks();
-            RefreshBoard();
-        }
-    }
-
-    private void DeleteTask(TaskItem task)
-    {
-        var result = MessageBox.Show(
-            $"タスク '{task.Title}' を削除しますか?",
-            "削除の確認",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
-        );
-
-        if (result == DialogResult.Yes)
-        {
-            var oldStatus = task.Status;
-            task.Status = TaskStatus.Deleted;
-            task.MoveHistory.Add(new TaskMoveHistory
+            mainLayout = new TableLayoutPanel
             {
-                FromStatus = oldStatus,
-                ToStatus = TaskStatus.Deleted,
-                MovedDate = DateTime.Now
-            });
+                Dock = DockStyle.Fill,
+                ColumnCount = 3,
+                RowCount = 1,
+                Padding = new Padding(0),
+                Margin = new Padding(0)
+            };
 
-            SaveTasks();
-            RefreshBoard();
+            mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
+            mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            todoColumn = new KanbanColumn(TaskStatus.Todo, "TODO", Color.FromArgb(158, 158, 158));
+            inProgressColumn = new KanbanColumn(TaskStatus.InProgress, "進行中", Color.FromArgb(33, 150, 243));
+            doneColumn = new KanbanColumn(TaskStatus.Done, "完了", Color.FromArgb(76, 175, 80));
+
+            todoColumn.TaskMoved += Column_TaskMoved;
+            inProgressColumn.TaskMoved += Column_TaskMoved;
+            doneColumn.TaskMoved += Column_TaskMoved;
+
+            mainLayout.Controls.Add(todoColumn, 0, 0);
+            mainLayout.Controls.Add(inProgressColumn, 1, 0);
+            mainLayout.Controls.Add(doneColumn, 2, 0);
+
+            this.Controls.Add(mainLayout);
+            this.Controls.Add(addTaskButton);
         }
-    }
 
-    private void SaveTasks()
-    {
-        try
+        private void AddTaskButton_Click(object sender, EventArgs e)
         {
-            var directory = Path.GetDirectoryName(dataFilePath);
-            if (directory != null && !Directory.Exists(directory))
+            using (var dialog = new TaskDialog())
             {
-                Directory.CreateDirectory(directory);
-            }
-
-            var json = System.Text.Json.JsonSerializer.Serialize(tasks, new System.Text.Json.JsonSerializerOptions
-            {
-                WriteIndented = true
-            });
-            File.WriteAllText(dataFilePath, json);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"保存中にエラーが発生しました: {ex.Message}", "エラー",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private void LoadTasks()
-    {
-        try
-        {
-            if (File.Exists(dataFilePath))
-            {
-                var json = File.ReadAllText(dataFilePath);
-                var loadedTasks = System.Text.Json.JsonSerializer.Deserialize<List<TaskItem>>(json);
-                if (loadedTasks != null)
+                if (dialog.ShowDialog() == DialogResult.OK)
                 {
-                    tasks = loadedTasks;
+                    var task = new TaskItem(dialog.TaskTitle);
+                    task.Priority = dialog.TaskPriority;
+                    tasks.Add(task);
+                    SaveTasks();
+                    RefreshBoard();
                 }
             }
         }
-        catch (Exception ex)
+
+        private void Column_TaskMoved(object sender, TaskCard taskCard)
         {
-            MessageBox.Show($"読み込み中にエラーが発生しました: {ex.Message}", "エラー",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SaveTasks();
+            RefreshBoard();
+        }
+
+        private void RefreshBoard()
+        {
+            todoColumn.ClearTasks();
+            inProgressColumn.ClearTasks();
+            doneColumn.ClearTasks();
+
+            foreach (var task in tasks)
+            {
+                var taskCard = new TaskCard(task);
+                taskCard.EditClicked += (s, e) => EditTask(task);
+                taskCard.DeleteClicked += (s, e) => DeleteTask(task);
+
+                switch (task.Status)
+                {
+                    case TaskStatus.Todo:
+                        todoColumn.AddTask(taskCard);
+                        break;
+                    case TaskStatus.InProgress:
+                        inProgressColumn.AddTask(taskCard);
+                        break;
+                    case TaskStatus.Done:
+                        doneColumn.AddTask(taskCard);
+                        break;
+                }
+            }
+        }
+
+        private void EditTask(TaskItem task)
+        {
+            using (var dialog = new TaskDialog(task.Title, task.Priority))
+            {
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    task.Title = dialog.TaskTitle;
+                    task.Priority = dialog.TaskPriority;
+                    SaveTasks();
+                    RefreshBoard();
+                }
+            }
+        }
+
+        private void DeleteTask(TaskItem task)
+        {
+            var result = MessageBox.Show(
+                $"タスク '{task.Title}' を削除しますか?",
+                "削除の確認",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                var oldStatus = task.Status;
+                task.Status = TaskStatus.Deleted;
+                task.MoveHistory.Add(new TaskMoveHistory
+                {
+                    FromStatus = oldStatus,
+                    ToStatus = TaskStatus.Deleted,
+                    MovedDate = DateTime.Now
+                });
+
+                SaveTasks();
+                RefreshBoard();
+            }
+        }
+
+        private void SaveTasks()
+        {
+            try
+            {
+                var directory = Path.GetDirectoryName(dataFilePath);
+                if (directory != null && !Directory.Exists(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+
+                var json = System.Text.Json.JsonSerializer.Serialize(tasks, new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+                File.WriteAllText(dataFilePath, json);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"保存中にエラーが発生しました: {ex.Message}", "エラー",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LoadTasks()
+        {
+            try
+            {
+                if (File.Exists(dataFilePath))
+                {
+                    var json = File.ReadAllText(dataFilePath);
+                    var loadedTasks = System.Text.Json.JsonSerializer.Deserialize<List<TaskItem>>(json);
+                    if (loadedTasks != null)
+                    {
+                        tasks = loadedTasks;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"読み込み中にエラーが発生しました: {ex.Message}", "エラー",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
