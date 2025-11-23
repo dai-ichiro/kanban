@@ -4,6 +4,7 @@ public class TaskCard : Panel
 {
     private Label priorityLabel = null!;
     private Label titleLabel = null!;
+    private Label createdDateLabel = null!;
     private Button editButton = null!;
     private Button deleteButton = null!;
 
@@ -46,6 +47,17 @@ public class TaskCard : Panel
         };
         priorityLabel.MouseDown += TaskCard_MouseDown;
 
+        createdDateLabel = new Label
+        {
+            AutoSize = false,
+            Dock = DockStyle.Bottom,
+            Height = 40,
+            Font = new Font("Segoe UI", 8, FontStyle.Regular),
+            TextAlign = ContentAlignment.BottomRight,
+            ForeColor = Color.Gray
+        };
+        createdDateLabel.MouseDown += TaskCard_MouseDown;
+
         var buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
@@ -80,8 +92,9 @@ public class TaskCard : Panel
         this.Controls.Add(buttonPanel);
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
+        this.Controls.Add(createdDateLabel);
 
-        this.Height = 165;
+        this.Height = 205;
 
         this.MouseDown += TaskCard_MouseDown;
     }
@@ -119,5 +132,7 @@ public class TaskCard : Panel
 
         priorityLabel.Text = priorityText;
         priorityLabel.ForeColor = priorityColor;
+
+        createdDateLabel.Text = $"作成日：\n{Task.CreatedDate:yyyy/MM/dd HH:mm}";
     }
 }
