@@ -48,7 +48,8 @@ public class TaskDialog : Form
             Height = 140,
             Multiline = true,
             ScrollBars = ScrollBars.Vertical,
-            AcceptsReturn = true
+            AcceptsReturn = true,
+            Font = new Font("Segoe UI", 11)
         };
 
         priorityLabel = new Label
