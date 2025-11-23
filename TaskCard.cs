@@ -47,23 +47,21 @@ public class TaskCard : Panel
         };
         priorityLabel.MouseDown += TaskCard_MouseDown;
 
-        createdDateLabel = new Label
-        {
-            AutoSize = false,
-            Dock = DockStyle.Bottom,
-            Height = 40,
-            Font = new Font("Segoe UI", 8, FontStyle.Regular),
-            TextAlign = ContentAlignment.BottomRight,
-            ForeColor = Color.Gray
-        };
-        createdDateLabel.MouseDown += TaskCard_MouseDown;
-
         var buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 35,
-            Padding = new Padding(0, 10, 0, 0)
+            Height = 35
         };
+
+        createdDateLabel = new Label
+        {
+            AutoSize = true,
+            Dock = DockStyle.Right,
+            Font = new Font("Segoe UI", 7, FontStyle.Regular),
+            TextAlign = ContentAlignment.MiddleRight,
+            ForeColor = Color.Gray
+        };
+        createdDateLabel.MouseDown += TaskCard_MouseDown;
 
         editButton = new Button
         {
@@ -88,13 +86,13 @@ public class TaskCard : Panel
 
         buttonPanel.Controls.Add(editButton);
         buttonPanel.Controls.Add(deleteButton);
+        buttonPanel.Controls.Add(createdDateLabel);
 
         this.Controls.Add(buttonPanel);
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
-        this.Controls.Add(createdDateLabel);
 
-        this.Height = 205;
+        this.Height = 165;
 
         this.MouseDown += TaskCard_MouseDown;
     }
