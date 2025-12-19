@@ -41,11 +41,6 @@ dotnet publish -c Release -r win-x64 --self-contained true
 dotnet publish -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
 ```
 
-または、ビルド後の実行ファイルを直接起動：
-```bash
-.\bin\Debug\net10.0-windows\kanban.exe
-```
-
 ## データ保存先
 
 タスクデータは実行ファイルと同じフォルダに `tasks.json` として保存されます。
