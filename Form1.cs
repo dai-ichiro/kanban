@@ -24,7 +24,8 @@ public partial class Form1 : Form
     private void InitializeKanbanBoard()
     {
         this.Text = "カンバン タスク管理";
-        this.Size = new Size(900, 900);
+        this.Size = new Size(1800, 900);
+        this.MinimumSize = new Size(1800, 900);
 
         addTaskButton = new Button
         {
