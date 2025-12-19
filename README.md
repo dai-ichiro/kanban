@@ -27,6 +27,20 @@ dotnet build
 dotnet run
 ```
 
+## 発行
+
+```bash
+dotnet publish -r win-x64
+```
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true
+```
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
+```
+
 または、ビルド後の実行ファイルを直接起動：
 ```bash
 .\bin\Debug\net10.0-windows\kanban.exe
