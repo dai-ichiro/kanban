@@ -49,7 +49,8 @@ public class TaskDialog : Form
             Multiline = true,
             ScrollBars = ScrollBars.Vertical,
             AcceptsReturn = true,
-            Font = new Font("Segoe UI", 11)
+            Font = new Font("Segoe UI", 11),
+            ImeMode = ImeMode.Hiragana
         };
 
         priorityLabel = new Label
