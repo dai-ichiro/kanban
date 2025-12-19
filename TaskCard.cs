@@ -26,7 +26,7 @@ public class TaskCard : Panel
         this.BorderStyle = BorderStyle.FixedSingle;
         this.BackColor = Color.White;
         this.Padding = new Padding(10);
-        this.MinimumSize = new Size(250, 145);
+        this.MinimumSize = new Size(250, 165);
         this.Cursor = Cursors.Hand;
 
         titleLabel = new Label
@@ -51,13 +51,13 @@ public class TaskCard : Panel
         buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 60
+            Height = 80
         };
 
         timestampsPanel = new TableLayoutPanel
         {
             Dock = DockStyle.Right,
-            Width = 330, // 3 * 110
+            Width = 360, // 3 * 120
             RowCount = 1,
             ColumnCount = 3,
             Padding = new Padding(0),
@@ -65,9 +65,9 @@ public class TaskCard : Panel
             BackColor = Color.Transparent
         };
 
-        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
-        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
-        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
 
         timestampsPanel.MouseDown += TaskCard_MouseDown;
 
@@ -78,7 +78,7 @@ public class TaskCard : Panel
             Height = 25,
             AutoSize = true,
             MinimumSize = new Size(60, 0),
-            Location = new Point(0, 15),
+            Location = new Point(0, 27),
             FlatStyle = FlatStyle.Flat
         };
         editButton.Click += (s, e) => EditClicked?.Invoke(this, EventArgs.Empty);
@@ -90,7 +90,7 @@ public class TaskCard : Panel
             Height = 25,
             AutoSize = true,
             MinimumSize = new Size(60, 0),
-            Location = new Point(70, 15),
+            Location = new Point(70, 27),
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.LightCoral
         };
@@ -104,7 +104,7 @@ public class TaskCard : Panel
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
 
-        this.Height = 200;
+        this.Height = 220;
 
         this.MouseDown += TaskCard_MouseDown;
     }
