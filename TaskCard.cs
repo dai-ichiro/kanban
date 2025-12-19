@@ -4,7 +4,7 @@ public class TaskCard : Panel
 {
     private Label priorityLabel = null!;
     private Label titleLabel = null!;
-    private Label createdDateLabel = null!;
+    private TableLayoutPanel timestampsPanel = null!;
     private Button editButton = null!;
     private Button deleteButton = null!;
     private Panel buttonPanel = null!;
@@ -34,7 +34,7 @@ public class TaskCard : Panel
             AutoSize = false,
             Dock = DockStyle.Top,
             Height = 90,
-            Font = new Font("Segoe UI", 10, FontStyle.Bold)
+            Font = new Font("Segoe UI", 12, FontStyle.Bold)
         };
         titleLabel.MouseDown += TaskCard_MouseDown;
 
@@ -42,8 +42,8 @@ public class TaskCard : Panel
         {
             AutoSize = false,
             Dock = DockStyle.Top,
-            Height = 20,
-            Font = new Font("Segoe UI", 8, FontStyle.Regular),
+            Height = 25,
+            Font = new Font("Segoe UI", 10, FontStyle.Regular),
             TextAlign = ContentAlignment.MiddleLeft
         };
         priorityLabel.MouseDown += TaskCard_MouseDown;
@@ -51,18 +51,25 @@ public class TaskCard : Panel
         buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 35
+            Height = 60
         };
 
-        createdDateLabel = new Label
+        timestampsPanel = new TableLayoutPanel
         {
-            AutoSize = true,
             Dock = DockStyle.Right,
-            Font = new Font("Segoe UI", 7, FontStyle.Regular),
-            TextAlign = ContentAlignment.MiddleRight,
-            ForeColor = Color.Gray
+            Width = 330, // 3 * 110
+            RowCount = 1,
+            ColumnCount = 3,
+            Padding = new Padding(0),
+            Margin = new Padding(0),
+            BackColor = Color.Transparent
         };
-        createdDateLabel.MouseDown += TaskCard_MouseDown;
+
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+
+        timestampsPanel.MouseDown += TaskCard_MouseDown;
 
         editButton = new Button
         {
@@ -71,7 +78,7 @@ public class TaskCard : Panel
             Height = 25,
             AutoSize = true,
             MinimumSize = new Size(60, 0),
-            Location = new Point(0, 0),
+            Location = new Point(0, 15),
             FlatStyle = FlatStyle.Flat
         };
         editButton.Click += (s, e) => EditClicked?.Invoke(this, EventArgs.Empty);
@@ -83,7 +90,7 @@ public class TaskCard : Panel
             Height = 25,
             AutoSize = true,
             MinimumSize = new Size(60, 0),
-            Location = new Point(70, 0),
+            Location = new Point(70, 15),
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.LightCoral
         };
@@ -91,13 +98,13 @@ public class TaskCard : Panel
 
         buttonPanel.Controls.Add(editButton);
         buttonPanel.Controls.Add(deleteButton);
-        buttonPanel.Controls.Add(createdDateLabel);
+        buttonPanel.Controls.Add(timestampsPanel);
 
         this.Controls.Add(buttonPanel);
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
 
-        this.Height = 165;
+        this.Height = 200;
 
         this.MouseDown += TaskCard_MouseDown;
     }
@@ -136,11 +143,33 @@ public class TaskCard : Panel
         priorityLabel.Text = priorityText;
         priorityLabel.ForeColor = priorityColor;
 
-        var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"作成: {Task.CreatedDate:yyyy/MM/dd HH:mm}");
+        // Clean up old controls to prevent leaks
+        while (timestampsPanel.Controls.Count > 0)
+        {
+             var c = timestampsPanel.Controls[0];
+             timestampsPanel.Controls.RemoveAt(0);
+             c.Dispose();
+        }
 
-        int lines = 1;
+        Label CreateLabel(string label, DateTime date)
+        {
+            var l = new Label
+            {
+                Text = $"{label}\n{date:yyyy/MM/dd}\n{date:HH:mm}",
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                Font = new Font("Segoe UI", 9, FontStyle.Regular),
+                TextAlign = ContentAlignment.MiddleLeft,
+                ForeColor = Color.Gray
+            };
+            l.MouseDown += TaskCard_MouseDown;
+            return l;
+        }
 
+        // Column 0: Created
+        timestampsPanel.Controls.Add(CreateLabel("作成", Task.CreatedDate), 0, 0);
+
+        // Column 1: Started
         if (Task.Status == TaskStatus.InProgress || Task.Status == TaskStatus.Done)
         {
             var started = Task.MoveHistory
@@ -150,11 +179,11 @@ public class TaskCard : Panel
 
             if (started != null)
             {
-                sb.AppendLine($"着手: {started.MovedDate:yyyy/MM/dd HH:mm}");
-                lines++;
+                timestampsPanel.Controls.Add(CreateLabel("着手", started.MovedDate), 1, 0);
             }
         }
 
+        // Column 2: Completed
         if (Task.Status == TaskStatus.Done)
         {
              var completed = Task.MoveHistory
@@ -164,19 +193,8 @@ public class TaskCard : Panel
 
              if (completed != null)
              {
-                 sb.AppendLine($"完了: {completed.MovedDate:yyyy/MM/dd HH:mm}");
-                 lines++;
+                 timestampsPanel.Controls.Add(CreateLabel("完了", completed.MovedDate), 2, 0);
              }
         }
-
-        createdDateLabel.Text = sb.ToString().TrimEnd();
-
-        // Adjust heights
-        int newPanelHeight = 20 + (lines * 15); // Approx 15px per line plus padding
-        if (newPanelHeight < 35) newPanelHeight = 35;
-        buttonPanel.Height = newPanelHeight;
-
-        // Base height 165 was for 35px panel. Add difference.
-        this.Height = 165 + (newPanelHeight - 35);
     }
 }
