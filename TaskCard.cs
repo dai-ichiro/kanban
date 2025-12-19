@@ -57,7 +57,7 @@ public class TaskCard : Panel
         timestampsPanel = new TableLayoutPanel
         {
             Dock = DockStyle.Right,
-            Width = 270, // 3 * 90
+            Width = 330, // 3 * 110
             RowCount = 1,
             ColumnCount = 3,
             Padding = new Padding(0),
@@ -65,9 +65,9 @@ public class TaskCard : Panel
             BackColor = Color.Transparent
         };
 
-        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
-        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
-        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
 
         timestampsPanel.MouseDown += TaskCard_MouseDown;
 
@@ -152,7 +152,7 @@ public class TaskCard : Panel
                 Text = $"{label}\n{date:yyyy/MM/dd HH:mm}",
                 AutoSize = false,
                 Dock = DockStyle.Fill,
-                Font = new Font("Segoe UI", 7, FontStyle.Regular),
+                Font = new Font("Segoe UI", 9, FontStyle.Regular),
                 TextAlign = ContentAlignment.MiddleLeft,
                 ForeColor = Color.Gray
             };
