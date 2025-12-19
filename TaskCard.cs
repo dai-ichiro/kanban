@@ -34,7 +34,7 @@ public class TaskCard : Panel
             AutoSize = false,
             Dock = DockStyle.Top,
             Height = 90,
-            Font = new Font("Segoe UI", 10, FontStyle.Bold)
+            Font = new Font("Segoe UI", 12, FontStyle.Bold)
         };
         titleLabel.MouseDown += TaskCard_MouseDown;
 
@@ -42,8 +42,8 @@ public class TaskCard : Panel
         {
             AutoSize = false,
             Dock = DockStyle.Top,
-            Height = 20,
-            Font = new Font("Segoe UI", 8, FontStyle.Regular),
+            Height = 25,
+            Font = new Font("Segoe UI", 10, FontStyle.Regular),
             TextAlign = ContentAlignment.MiddleLeft
         };
         priorityLabel.MouseDown += TaskCard_MouseDown;
@@ -104,7 +104,7 @@ public class TaskCard : Panel
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
 
-        this.Height = 190;
+        this.Height = 200;
 
         this.MouseDown += TaskCard_MouseDown;
     }
@@ -143,7 +143,13 @@ public class TaskCard : Panel
         priorityLabel.Text = priorityText;
         priorityLabel.ForeColor = priorityColor;
 
-        timestampsPanel.Controls.Clear();
+        // Clean up old controls to prevent leaks
+        while (timestampsPanel.Controls.Count > 0)
+        {
+             var c = timestampsPanel.Controls[0];
+             timestampsPanel.Controls.RemoveAt(0);
+             c.Dispose();
+        }
 
         Label CreateLabel(string label, DateTime date)
         {
