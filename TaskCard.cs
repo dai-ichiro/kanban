@@ -78,7 +78,7 @@ public class TaskCard : Panel
             Height = 25,
             AutoSize = true,
             MinimumSize = new Size(60, 0),
-            Location = new Point(0, 0),
+            Location = new Point(0, 15),
             FlatStyle = FlatStyle.Flat
         };
         editButton.Click += (s, e) => EditClicked?.Invoke(this, EventArgs.Empty);
@@ -90,7 +90,7 @@ public class TaskCard : Panel
             Height = 25,
             AutoSize = true,
             MinimumSize = new Size(60, 0),
-            Location = new Point(70, 0),
+            Location = new Point(70, 15),
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.LightCoral
         };
