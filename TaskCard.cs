@@ -7,6 +7,7 @@ public class TaskCard : Panel
     private Label createdDateLabel = null!;
     private Button editButton = null!;
     private Button deleteButton = null!;
+    private Panel buttonPanel = null!;
 
     [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     public TaskItem Task { get; set; } = null!;
@@ -47,7 +48,7 @@ public class TaskCard : Panel
         };
         priorityLabel.MouseDown += TaskCard_MouseDown;
 
-        var buttonPanel = new Panel
+        buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
             Height = 35
@@ -135,6 +136,47 @@ public class TaskCard : Panel
         priorityLabel.Text = priorityText;
         priorityLabel.ForeColor = priorityColor;
 
-        createdDateLabel.Text = $"作成日：\n{Task.CreatedDate:yyyy/MM/dd HH:mm}";
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"作成: {Task.CreatedDate:yyyy/MM/dd HH:mm}");
+
+        int lines = 1;
+
+        if (Task.Status == TaskStatus.InProgress || Task.Status == TaskStatus.Done)
+        {
+            var started = Task.MoveHistory
+                .Where(h => h.ToStatus == TaskStatus.InProgress)
+                .OrderByDescending(h => h.MovedDate)
+                .FirstOrDefault();
+
+            if (started != null)
+            {
+                sb.AppendLine($"着手: {started.MovedDate:yyyy/MM/dd HH:mm}");
+                lines++;
+            }
+        }
+
+        if (Task.Status == TaskStatus.Done)
+        {
+             var completed = Task.MoveHistory
+                .Where(h => h.ToStatus == TaskStatus.Done)
+                .OrderByDescending(h => h.MovedDate)
+                .FirstOrDefault();
+
+             if (completed != null)
+             {
+                 sb.AppendLine($"完了: {completed.MovedDate:yyyy/MM/dd HH:mm}");
+                 lines++;
+             }
+        }
+
+        createdDateLabel.Text = sb.ToString().TrimEnd();
+
+        // Adjust heights
+        int newPanelHeight = 20 + (lines * 15); // Approx 15px per line plus padding
+        if (newPanelHeight < 35) newPanelHeight = 35;
+        buttonPanel.Height = newPanelHeight;
+
+        // Base height 165 was for 35px panel. Add difference.
+        this.Height = 165 + (newPanelHeight - 35);
     }
 }
