@@ -51,7 +51,7 @@ public class TaskCard : Panel
         buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 40
+            Height = 60
         };
 
         timestampsPanel = new TableLayoutPanel
@@ -104,7 +104,7 @@ public class TaskCard : Panel
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
 
-        this.Height = 170;
+        this.Height = 190;
 
         this.MouseDown += TaskCard_MouseDown;
     }
@@ -149,7 +149,7 @@ public class TaskCard : Panel
         {
             var l = new Label
             {
-                Text = $"{label}\n{date:yyyy/MM/dd HH:mm}",
+                Text = $"{label}\n{date:yyyy/MM/dd}\n{date:HH:mm}",
                 AutoSize = false,
                 Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 9, FontStyle.Regular),
