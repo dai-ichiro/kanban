@@ -4,7 +4,7 @@ public class TaskCard : Panel
 {
     private Label priorityLabel = null!;
     private Label titleLabel = null!;
-    private FlowLayoutPanel timestampsPanel = null!;
+    private TableLayoutPanel timestampsPanel = null!;
     private Button editButton = null!;
     private Button deleteButton = null!;
     private Panel buttonPanel = null!;
@@ -54,14 +54,21 @@ public class TaskCard : Panel
             Height = 40
         };
 
-        timestampsPanel = new FlowLayoutPanel
+        timestampsPanel = new TableLayoutPanel
         {
             Dock = DockStyle.Right,
-            AutoSize = true,
-            FlowDirection = FlowDirection.RightToLeft,
-            WrapContents = false,
-            Padding = new Padding(0)
+            Width = 270, // 3 * 90
+            RowCount = 1,
+            ColumnCount = 3,
+            Padding = new Padding(0),
+            Margin = new Padding(0),
+            BackColor = Color.Transparent
         };
+
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+        timestampsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+
         timestampsPanel.MouseDown += TaskCard_MouseDown;
 
         editButton = new Button
@@ -143,29 +150,20 @@ public class TaskCard : Panel
             var l = new Label
             {
                 Text = $"{label}\n{date:yyyy/MM/dd HH:mm}",
-                AutoSize = true,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
                 Font = new Font("Segoe UI", 7, FontStyle.Regular),
                 TextAlign = ContentAlignment.MiddleLeft,
-                ForeColor = Color.Gray,
-                Margin = new Padding(5, 0, 0, 0)
+                ForeColor = Color.Gray
             };
             l.MouseDown += TaskCard_MouseDown;
             return l;
         }
 
-        if (Task.Status == TaskStatus.Done)
-        {
-             var completed = Task.MoveHistory
-                .Where(h => h.ToStatus == TaskStatus.Done)
-                .OrderByDescending(h => h.MovedDate)
-                .FirstOrDefault();
+        // Column 0: Created
+        timestampsPanel.Controls.Add(CreateLabel("作成", Task.CreatedDate), 0, 0);
 
-             if (completed != null)
-             {
-                 timestampsPanel.Controls.Add(CreateLabel("完了", completed.MovedDate));
-             }
-        }
-
+        // Column 1: Started
         if (Task.Status == TaskStatus.InProgress || Task.Status == TaskStatus.Done)
         {
             var started = Task.MoveHistory
@@ -175,10 +173,22 @@ public class TaskCard : Panel
 
             if (started != null)
             {
-                timestampsPanel.Controls.Add(CreateLabel("着手", started.MovedDate));
+                timestampsPanel.Controls.Add(CreateLabel("着手", started.MovedDate), 1, 0);
             }
         }
 
-        timestampsPanel.Controls.Add(CreateLabel("作成", Task.CreatedDate));
+        // Column 2: Completed
+        if (Task.Status == TaskStatus.Done)
+        {
+             var completed = Task.MoveHistory
+                .Where(h => h.ToStatus == TaskStatus.Done)
+                .OrderByDescending(h => h.MovedDate)
+                .FirstOrDefault();
+
+             if (completed != null)
+             {
+                 timestampsPanel.Controls.Add(CreateLabel("完了", completed.MovedDate), 2, 0);
+             }
+        }
     }
 }
