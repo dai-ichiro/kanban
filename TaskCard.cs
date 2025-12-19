@@ -50,7 +50,7 @@ public class TaskCard : Panel
         var buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 40
+            Height = 35
         };
 
         createdDateLabel = new Label
@@ -67,7 +67,9 @@ public class TaskCard : Panel
         {
             Text = "編集",
             Width = 60,
-            Height = 30,
+            Height = 25,
+            AutoSize = true,
+            MinimumSize = new Size(60, 0),
             Location = new Point(0, 0),
             FlatStyle = FlatStyle.Flat
         };
@@ -77,7 +79,9 @@ public class TaskCard : Panel
         {
             Text = "削除",
             Width = 60,
-            Height = 30,
+            Height = 25,
+            AutoSize = true,
+            MinimumSize = new Size(60, 0),
             Location = new Point(70, 0),
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.LightCoral
@@ -92,7 +96,7 @@ public class TaskCard : Panel
         this.Controls.Add(titleLabel);
         this.Controls.Add(priorityLabel);
 
-        this.Height = 170;
+        this.Height = 165;
 
         this.MouseDown += TaskCard_MouseDown;
     }

@@ -8,9 +8,11 @@ static class Program
     [STAThread]
     static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
+        // アプリケーション全体で高DPIを正しく扱うよう設定
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new Form1());
     }    
 }
