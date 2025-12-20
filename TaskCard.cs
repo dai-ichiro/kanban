@@ -2,7 +2,6 @@ namespace kanban;
 
 public class TaskCard : Panel
 {
-    private Label priorityLabel = null!;
     private Label titleLabel = null!;
     private TableLayoutPanel timestampsPanel = null!;
     private Button editButton = null!;
@@ -34,24 +33,16 @@ public class TaskCard : Panel
             AutoSize = false,
             Dock = DockStyle.Top,
             Height = 90,
-            Font = new Font("Segoe UI", 12, FontStyle.Bold)
+            Font = new Font("Segoe UI", 12, FontStyle.Bold),
+            BackColor = Color.Transparent
         };
         titleLabel.MouseDown += TaskCard_MouseDown;
-
-        priorityLabel = new Label
-        {
-            AutoSize = false,
-            Dock = DockStyle.Top,
-            Height = 25,
-            Font = new Font("Segoe UI", 10, FontStyle.Regular),
-            TextAlign = ContentAlignment.MiddleLeft
-        };
-        priorityLabel.MouseDown += TaskCard_MouseDown;
 
         buttonPanel = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 80
+            Height = 80,
+            BackColor = Color.Transparent
         };
 
         timestampsPanel = new TableLayoutPanel
@@ -102,9 +93,8 @@ public class TaskCard : Panel
 
         this.Controls.Add(buttonPanel);
         this.Controls.Add(titleLabel);
-        this.Controls.Add(priorityLabel);
 
-        this.Height = 220;
+        this.Height = 190;
 
         this.MouseDown += TaskCard_MouseDown;
     }
@@ -121,27 +111,19 @@ public class TaskCard : Panel
     {
         titleLabel.Text = Task.Title;
 
-        string priorityText = "優先度: ";
-        Color priorityColor = Color.Black;
-
         switch (Task.Priority)
         {
-            case TaskPriority.Low:
-                priorityText += "低";
-                priorityColor = Color.Gray;
+            case TaskPriority.High:
+                this.BackColor = Color.FromArgb(255, 230, 230); // Light Red
                 break;
             case TaskPriority.Medium:
-                priorityText += "中";
-                priorityColor = Color.Black;
+                this.BackColor = Color.FromArgb(255, 240, 220); // Light Orange
                 break;
-            case TaskPriority.High:
-                priorityText += "高";
-                priorityColor = Color.Red;
+            case TaskPriority.Low:
+            default:
+                this.BackColor = Color.White;
                 break;
         }
-
-        priorityLabel.Text = priorityText;
-        priorityLabel.ForeColor = priorityColor;
 
         // Clean up old controls to prevent leaks
         while (timestampsPanel.Controls.Count > 0)
