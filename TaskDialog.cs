@@ -26,7 +26,7 @@ public class TaskDialog : Form
     private void InitializeComponent()
     {
         this.Text = string.IsNullOrEmpty(TaskTitle) ? "新しいタスク" : "タスクを編集";
-        this.Width = 450;
+        this.Width = 540;
         this.Height = 350;
         this.FormBorderStyle = FormBorderStyle.FixedDialog;
         this.StartPosition = FormStartPosition.CenterParent;
@@ -44,7 +44,7 @@ public class TaskDialog : Form
         titleTextBox = new TextBox
         {
             Location = new Point(20, 45),
-            Width = 390,
+            Width = 480,
             Height = 140,
             Multiline = true,
             ScrollBars = ScrollBars.Vertical,
@@ -76,7 +76,7 @@ public class TaskDialog : Form
         {
             Text = "OK",
             DialogResult = DialogResult.OK,
-            Location = new Point(230, 260),
+            Location = new Point(320, 260),
             Width = 80,
             Height = 30
         };
@@ -86,7 +86,7 @@ public class TaskDialog : Form
         {
             Text = "キャンセル",
             DialogResult = DialogResult.Cancel,
-            Location = new Point(320, 260),
+            Location = new Point(410, 260),
             Width = 90,
             Height = 30
         };
