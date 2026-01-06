@@ -78,6 +78,14 @@ public partial class Form1 : Form
             var task = new TaskItem(dialog.TaskTitle);
             task.Assignee = dialog.TaskAssignee;
             task.Priority = dialog.TaskPriority;
+
+            int maxNumber = 0;
+            if (tasks.Count > 0)
+            {
+                maxNumber = tasks.Max(t => t.TaskNumber);
+            }
+            task.TaskNumber = maxNumber + 1;
+
             tasks.Add(task);
             SaveTasks();
             RefreshBoard();

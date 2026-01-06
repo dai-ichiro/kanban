@@ -122,7 +122,7 @@ public class TaskCard : Panel
 
     public void UpdateDisplay()
     {
-        titleLabel.Text = Task.Title;
+        titleLabel.Text = $"#{Task.TaskNumber} {Task.Title}";
         assigneeLabel.Text = string.IsNullOrEmpty(Task.Assignee) ? "" : $"担当: {Task.Assignee}";
 
         switch (Task.Priority)

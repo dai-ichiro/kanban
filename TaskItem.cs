@@ -25,6 +25,7 @@ public class TaskMoveHistory
 public class TaskItem
 {
     public string Id { get; set; }
+    public int TaskNumber { get; set; }
     public string Title { get; set; }
     public string Assignee { get; set; } = string.Empty;
     public TaskStatus Status { get; set; }
