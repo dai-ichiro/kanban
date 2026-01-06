@@ -3,6 +3,7 @@ namespace kanban;
 public class TaskCard : Panel
 {
     private Label titleLabel = null!;
+    private Label assigneeLabel = null!;
     private TableLayoutPanel timestampsPanel = null!;
     private Button editButton = null!;
     private Button deleteButton = null!;
@@ -32,11 +33,22 @@ public class TaskCard : Panel
         {
             AutoSize = false,
             Dock = DockStyle.Top,
-            Height = 90,
+            Height = 70,
             Font = new Font("Segoe UI", 12, FontStyle.Bold),
             BackColor = Color.Transparent
         };
         titleLabel.MouseDown += TaskCard_MouseDown;
+
+        assigneeLabel = new Label
+        {
+            AutoSize = false,
+            Dock = DockStyle.Top,
+            Height = 20,
+            Font = new Font("Segoe UI", 10, FontStyle.Regular),
+            BackColor = Color.Transparent,
+            TextAlign = ContentAlignment.BottomLeft
+        };
+        assigneeLabel.MouseDown += TaskCard_MouseDown;
 
         buttonPanel = new Panel
         {
@@ -92,6 +104,7 @@ public class TaskCard : Panel
         buttonPanel.Controls.Add(timestampsPanel);
 
         this.Controls.Add(buttonPanel);
+        this.Controls.Add(assigneeLabel);
         this.Controls.Add(titleLabel);
 
         this.Height = 190;
@@ -110,6 +123,7 @@ public class TaskCard : Panel
     public void UpdateDisplay()
     {
         titleLabel.Text = Task.Title;
+        assigneeLabel.Text = string.IsNullOrEmpty(Task.Assignee) ? "" : $"担当: {Task.Assignee}";
 
         switch (Task.Priority)
         {

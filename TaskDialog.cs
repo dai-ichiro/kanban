@@ -4,21 +4,27 @@ public class TaskDialog : Form
 {
     private Label titleLabel = null!;
     private TextBox titleTextBox = null!;
+    private Label assigneeLabel = null!;
+    private TextBox assigneeTextBox = null!;
     private Label priorityLabel = null!;
     private ComboBox priorityComboBox = null!;
     private Button okButton = null!;
     private Button cancelButton = null!;
 
     public string TaskTitle { get; private set; } = string.Empty;
+    public string TaskAssignee { get; private set; } = string.Empty;
     public TaskPriority TaskPriority { get; private set; } = TaskPriority.Medium;
 
-    public TaskDialog(string title = "", TaskPriority priority = TaskPriority.Medium)
+    public TaskDialog(string title = "", string assignee = "", TaskPriority priority = TaskPriority.Medium)
     {
         TaskTitle = title;
+        TaskAssignee = assignee;
         TaskPriority = priority;
         InitializeComponent();
         if (titleTextBox != null)
             titleTextBox.Text = title;
+        if (assigneeTextBox != null)
+            assigneeTextBox.Text = assignee;
         if (priorityComboBox != null)
             priorityComboBox.SelectedIndex = (int)priority;
     }
@@ -53,17 +59,34 @@ public class TaskDialog : Form
             ImeMode = ImeMode.Hiragana
         };
 
+        assigneeLabel = new Label
+        {
+            Text = "担当:",
+            Location = new Point(20, 200),
+            Width = 100,
+            Height = 20
+        };
+
+        assigneeTextBox = new TextBox
+        {
+            Location = new Point(20, 225),
+            Width = 200,
+            Height = 25,
+            Font = new Font("Segoe UI", 11),
+            ImeMode = ImeMode.Hiragana
+        };
+
         priorityLabel = new Label
         {
             Text = "優先度:",
-            Location = new Point(20, 200),
+            Location = new Point(240, 200),
             Width = 100,
             Height = 20
         };
 
         priorityComboBox = new ComboBox
         {
-            Location = new Point(20, 225),
+            Location = new Point(240, 225),
             Width = 150,
             Height = 25,
             DropDownStyle = ComboBoxStyle.DropDownList
@@ -93,6 +116,8 @@ public class TaskDialog : Form
 
         this.Controls.Add(titleLabel);
         this.Controls.Add(titleTextBox);
+        this.Controls.Add(assigneeLabel);
+        this.Controls.Add(assigneeTextBox);
         this.Controls.Add(priorityLabel);
         this.Controls.Add(priorityComboBox);
         this.Controls.Add(okButton);
@@ -105,6 +130,7 @@ public class TaskDialog : Form
     private void OkButton_Click(object? sender, EventArgs e)
     {
         TaskTitle = titleTextBox.Text.Trim();
+        TaskAssignee = assigneeTextBox.Text.Trim();
         TaskPriority = (TaskPriority)priorityComboBox.SelectedIndex;
 
         if (string.IsNullOrWhiteSpace(TaskTitle))
