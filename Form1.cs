@@ -76,6 +76,7 @@ public partial class Form1 : Form
         if (dialog.ShowDialog() == DialogResult.OK)
         {
             var task = new TaskItem(dialog.TaskTitle);
+            task.Assignee = dialog.TaskAssignee;
             task.Priority = dialog.TaskPriority;
             tasks.Add(task);
             SaveTasks();
@@ -118,10 +119,11 @@ public partial class Form1 : Form
 
     private void EditTask(TaskItem task)
     {
-        using var dialog = new TaskDialog(task.Title, task.Priority);
+        using var dialog = new TaskDialog(task.Title, task.Assignee, task.Priority);
         if (dialog.ShowDialog() == DialogResult.OK)
         {
             task.Title = dialog.TaskTitle;
+            task.Assignee = dialog.TaskAssignee;
             task.Priority = dialog.TaskPriority;
             SaveTasks();
             RefreshBoard();
