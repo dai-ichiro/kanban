@@ -15,11 +15,14 @@ public class TaskDialog : Form
     public string TaskAssignee { get; private set; } = string.Empty;
     public TaskPriority TaskPriority { get; private set; } = TaskPriority.Medium;
 
-    public TaskDialog(string title = "", string assignee = "", TaskPriority priority = TaskPriority.Medium)
+    private int? _taskNumber;
+
+    public TaskDialog(string title = "", string assignee = "", TaskPriority priority = TaskPriority.Medium, int? taskNumber = null)
     {
         TaskTitle = title;
         TaskAssignee = assignee;
         TaskPriority = priority;
+        _taskNumber = taskNumber;
         InitializeComponent();
         if (titleTextBox != null)
             titleTextBox.Text = title;
@@ -31,7 +34,14 @@ public class TaskDialog : Form
 
     private void InitializeComponent()
     {
-        this.Text = string.IsNullOrEmpty(TaskTitle) ? "新しいタスク" : "タスクを編集";
+        if (string.IsNullOrEmpty(TaskTitle))
+        {
+            this.Text = _taskNumber.HasValue ? $"新しいタスク (#{_taskNumber})" : "新しいタスク";
+        }
+        else
+        {
+            this.Text = _taskNumber.HasValue ? $"タスクを編集 (#{_taskNumber})" : "タスクを編集";
+        }
         this.Width = 540;
         this.Height = 350;
         this.FormBorderStyle = FormBorderStyle.FixedDialog;

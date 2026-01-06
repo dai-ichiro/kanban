@@ -72,12 +72,21 @@ public partial class Form1 : Form
 
     private void AddTaskButton_Click(object? sender, EventArgs e)
     {
-        using var dialog = new TaskDialog();
+        int maxNumber = 0;
+        if (tasks.Count > 0)
+        {
+            maxNumber = tasks.Max(t => t.TaskNumber);
+        }
+        int nextNumber = maxNumber + 1;
+
+        using var dialog = new TaskDialog(taskNumber: nextNumber);
         if (dialog.ShowDialog() == DialogResult.OK)
         {
             var task = new TaskItem(dialog.TaskTitle);
             task.Assignee = dialog.TaskAssignee;
             task.Priority = dialog.TaskPriority;
+            task.TaskNumber = nextNumber;
+
             tasks.Add(task);
             SaveTasks();
             RefreshBoard();
@@ -119,7 +128,7 @@ public partial class Form1 : Form
 
     private void EditTask(TaskItem task)
     {
-        using var dialog = new TaskDialog(task.Title, task.Assignee, task.Priority);
+        using var dialog = new TaskDialog(task.Title, task.Assignee, task.Priority, task.TaskNumber);
         if (dialog.ShowDialog() == DialogResult.OK)
         {
             task.Title = dialog.TaskTitle;
